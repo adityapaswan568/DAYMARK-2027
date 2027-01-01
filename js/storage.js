@@ -81,6 +81,7 @@
       theme: 'light',
       inAppReminders: false,
       browserNotif: false,
+      installReminderShown: false,
       lastBackupAt: null
     };
   }
@@ -204,6 +205,7 @@
       theme: raw.theme === 'dark' ? 'dark' : 'light',
       inAppReminders: !!raw.inAppReminders,
       browserNotif: !!raw.browserNotif,
+      installReminderShown: !!raw.installReminderShown,
       lastBackupAt: typeof raw.lastBackupAt === 'string' ? raw.lastBackupAt : null
     };
   }

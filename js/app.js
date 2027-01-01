@@ -1239,6 +1239,7 @@
         store.save(store.KEYS.settings, state.settings);
         renderSettings();
         DM.notifications.start();
+        DM.notifications.showInstallReminder();
         toast('Browser notifications enabled while DAYMARK is open.', 'success');
       });
     });

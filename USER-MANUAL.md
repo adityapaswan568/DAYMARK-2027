@@ -31,7 +31,7 @@ Welcome to the **DAYMARK 2027** User Manual. This guide explains how to set up y
 
 1. **Extract (unzip)** the downloaded DAYMARK 2027 folder to a permanent location on your computer. Keep all files and subfolders together (`css/`, `js/`, `assets/`, `manifest.webmanifest`, `service-worker.js`).
 2. Open **`index.html`** in any modern web browser (Chrome, Edge, Safari, or Firefox) and bookmark it for quick daily access.
-   - If you also want offline PWA caching and app-window installation, see [Section 13](#13-installing-as-an-app--using-offline).
+   - If you also want offline PWA caching and app-window installation, see [Section 14](#14-installing-as-an-app--using-offline).
 3. Add your first habit using any of these options:
    - Click **Add habit** on the **Today** page.
    - Click **+** (quick-add button) in the top bar from any page.
@@ -280,10 +280,11 @@ Open **Settings** to customize DAYMARK:
 
 ### Reminders
 - **In-app reminders:** Shows a toast banner inside DAYMARK when a habit's scheduled reminder time arrives.
-- **Browser notifications:** Optional native browser alerts. Your browser will ask for permission when you turn this on.
+- **Browser notifications:** Optional native browser alerts. Your browser will ask for permission when you turn this on. On Android Chrome, enabling notifications also shows a one-time reminder to install DAYMARK from Chrome's menu (**Install app** / **Add to Home screen**) if it is not already installed.
 - **How reminders work (honest behavior):**
   - Reminders check every 30 seconds **while DAYMARK is open**.
   - A reminder triggers once per habit per day if you have the app open within **45 minutes** after the scheduled time and the habit is still incomplete/unskipped.
+  - The mobile install reminder is not an install action; choose the install option in Chrome yourself. It does not appear on desktop or inside an already-installed app.
   - Because DAYMARK is a pure static web app with no push server, background notifications when the browser is closed are not guaranteed.
 
 ### Storage

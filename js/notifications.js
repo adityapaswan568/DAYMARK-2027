@@ -6,6 +6,7 @@
   const util = DM.util;
   const fired = new Set();
   let timer = null;
+  let installReminderPending = false;
 
   function browserSupported() {
     return ('Notification' in global) && typeof global.Notification === 'function';
@@ -19,9 +20,9 @@
   function statusText() {
     const perm = permissionStatus();
     if (!browserSupported()) return 'Browser notifications not supported here.';
-    if (perm === 'granted') return 'Permission granted. Fires while DAYMARK is open.';
+    if (perm === 'granted') return 'Permission granted. Habit alerts and a one-time Android Chrome install reminder work while DAYMARK is open.';
     if (perm === 'denied') return 'Blocked in browser settings. In-app reminders still work.';
-    return 'Available on request. Fires while DAYMARK is open.';
+    return 'Available on request. Includes a one-time Android Chrome install reminder.';
   }
 
   function requestPermission() {
@@ -35,11 +36,48 @@
     }
   }
 
-  function sendBrowser(title, body) {
-    if (!browserSupported() || permissionStatus() !== 'granted') return;
+  function sendBrowser(title, body, tag) {
+    if (!browserSupported() || permissionStatus() !== 'granted') return false;
     try {
-      new global.Notification(title, { body: body, tag: 'daymark2027-reminder' });
+      new global.Notification(title, { body: body, tag: tag || 'daymark2027-reminder' });
+      return true;
     } catch (err) { /* some platforms block constructors even with permission */ }
+    return false;
+  }
+
+  function isUninstalledAndroidChrome() {
+    const ua = global.navigator.userAgent || '';
+    const standalone = (global.matchMedia && global.matchMedia('(display-mode: standalone)').matches) ||
+      global.navigator.standalone === true;
+    return /Android/i.test(ua) && /Chrome\/\d+/i.test(ua) && !standalone;
+  }
+
+  function showInstallReminder() {
+    const settings = DM.state && DM.state.settings;
+    if (!settings || !settings.browserNotif || settings.installReminderShown ||
+        installReminderPending || permissionStatus() !== 'granted' || !isUninstalledAndroidChrome()) return;
+
+    installReminderPending = true;
+    const title = 'Install DAYMARK on your phone';
+    const body = 'Open Chrome’s menu ⋮ and choose Install app or Add to Home screen.';
+    const serviceWorker = global.navigator.serviceWorker;
+    const notify = serviceWorker && global.isSecureContext
+      ? serviceWorker.ready.then(function (registration) {
+          if (!registration.showNotification) return sendBrowser(title, body, 'daymark2027-install');
+          return registration.showNotification(title, { body: body, tag: 'daymark2027-install' }).then(function () { return true; });
+        }).catch(function () {
+          return sendBrowser(title, body, 'daymark2027-install');
+        })
+      : Promise.resolve(sendBrowser(title, body, 'daymark2027-install'));
+
+    Promise.resolve(notify).then(function (shown) {
+      if (shown) {
+        settings.installReminderShown = true;
+        DM.storage.save(DM.storage.KEYS.settings, settings);
+      }
+    }).finally(function () {
+      installReminderPending = false;
+    });
   }
 
   function minutesSinceMidnight() {
@@ -80,6 +118,7 @@
   function start() {
     if (timer) return;
     checkReminders();
+    showInstallReminder();
     timer = global.setInterval(checkReminders, 30000);
   }
 
@@ -90,6 +129,6 @@
 
   DM.notifications = {
     browserSupported, permissionStatus, statusText, requestPermission,
-    checkReminders, start, stop
+    checkReminders, showInstallReminder, start, stop
   };
 })(window);
