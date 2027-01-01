@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank You — DAYMARK 2027 Digital Habit Tracker</title>
+  <meta name="description" content="Thank you for getting the DAYMARK 2027 digital habit tracker. Small actions. Consistent days. A better year.">
+  <meta name="theme-color" content="#1f7a5c">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f6f2;
+      --surface: #ffffff;
+      --surface-2: #f8f7f4;
+      --border: #e6e3da;
+      --border-strong: #d6d2c6;
+      --text: #1d231f;
+      --text-2: #5b645d;
+      --text-3: #8b938b;
+      --accent: #1f7a5c;
+      --accent-hover: #18634a;
+      --accent-soft: #e4f2eb;
+      --accent-soft-2: #d0e8dc;
+      --accent-text: #145a43;
+      --gold: #b98832;
+      --gold-soft: #faf1de;
+      --orb-a: rgba(31, 122, 92, 0.09);
+      --orb-b: rgba(185, 136, 50, 0.08);
+      --shadow-lg: 0 24px 60px rgba(24, 32, 26, 0.11), 0 4px 14px rgba(24, 32, 26, 0.05);
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #101512;
+      --surface: #181f1a;
+      --surface-2: #1e2620;
+      --border: #2a332c;
+      --border-strong: #39463c;
+      --text: #edf1ec;
+      --text-2: #a7b2a8;
+      --text-3: #758276;
+      --accent: #4cc79a;
+      --accent-hover: #64d5aa;
+      --accent-soft: rgba(76, 199, 154, 0.13);
+      --accent-soft-2: rgba(76, 199, 154, 0.22);
+      --accent-text: #7be0b9;
+      --gold: #e0b56a;
+      --gold-soft: rgba(224, 181, 106, 0.12);
+      --orb-a: rgba(76, 199, 154, 0.1);
+      --orb-b: rgba(224, 181, 106, 0.06);
+      --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(640px circle at 12% 10%, var(--orb-a), transparent 60%),
+        radial-gradient(560px circle at 88% 88%, var(--orb-b), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      padding: 32px 18px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .card-accent {
+      height: 6px;
+      background: linear-gradient(90deg, var(--accent) 0%, #51ab86 55%, var(--gold) 100%);
+    }
+
+    .card-inner {
+      padding: 40px 42px 36px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--accent-soft-2);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      margin: 0;
+      font-weight: 780;
+      letter-spacing: 0.12em;
+      font-size: 0.96rem;
+    }
+
+    .brand-name span {
+      color: var(--accent);
+    }
+
+    .brand-tag {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--text-3);
+    }
+
+    .tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tool-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-2);
+      border-radius: 10px;
+      height: 36px;
+      padding: 0 12px;
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .tool-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0 0 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.9rem, 4.4vw, 2.5rem);
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+      font-weight: 780;
+    }
+
+    .lead {
+      margin: 0 0 26px;
+      font-size: 1.02rem;
+      color: var(--text-2);
+      max-width: 58ch;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 26px 0;
+    }
+
+    .steps-title {
+      margin: 0 0 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-3);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0 0 24px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .step {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 16px 15px;
+    }
+
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: 0.76rem;
+      font-weight: 750;
+      margin-bottom: 10px;
+    }
+
+    .step h2 {
+      margin: 0 0 5px;
+      font-size: 0.92rem;
+      font-weight: 680;
+      letter-spacing: -0.01em;
+    }
+
+    .step p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--text-2);
+      line-height: 1.48;
+    }
+
+    .highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 22px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .highlights li {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-2);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 11px;
+    }
+
+    .note {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-soft-2);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.86rem;
+      color: var(--accent-text);
+      margin: 0 0 26px;
+    }
+
+    .note strong {
+      font-weight: 700;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 650;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    html[data-theme="dark"] .btn-primary {
+      color: #0b1913;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+    }
+
+    .signoff {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--text-2);
+    }
+
+    .signoff strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.98rem;
+      letter-spacing: -0.01em;
+    }
+
+    .meta {
+      font-size: 0.78rem;
+      color: var(--text-3);
+      text-align: right;
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 18px 12px; }
+      .card { border-radius: 20px; }
+      .card-inner { padding: 26px 20px 24px; }
+      .top-bar { flex-wrap: wrap; }
+      .steps { grid-template-columns: 1fr; }
+      .meta { text-align: left; }
+      .btn { width: 100%; }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+        display: block;
+      }
+      .card {
+        max-width: none;
+        box-shadow: none;
+        border: 1px solid #d6d2c6;
+        border-radius: 16px;
+      }
+      .tools, .actions { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" aria-labelledby="thanksHeading">
+    <div class="card-accent" aria-hidden="true"></div>
+    <div class="card-inner">
+      <div class="top-bar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+              <rect x="3" y="3" width="26" height="26" rx="8" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M10 16.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="22" cy="10" r="2" fill="currentColor"/>
+            </svg>
+          </div>
+          <div>
+            <p class="brand-name">DAYMARK <span>2027</span></p>
+            <p class="brand-tag">Small actions. Consistent days. A better year.</p>
+          </div>
+        </div>
+
+        <div class="tools">
+          <button type="button" class="tool-btn" id="themeBtn" aria-label="Toggle light or dark theme">Dark mode</button>
+          <button type="button" class="tool-btn" id="printBtn" aria-label="Print thank you card">Print</button>
+        </div>
+      </div>
+
+      <p class="eyebrow">Thank you</p>
+      <h1 id="thanksHeading">Thank you for getting <span style="white-space:nowrap">DAYMARK 2027.</span></h1>
+      <p class="lead">
+        Your support means a lot. We built this calm, standalone habit tracker so you can focus on what matters —
+        showing up each day without accounts, subscriptions, or clutter.
+      </p>
+
+      <ul class="highlights" aria-label="What is included">
+        <li>Offline Habit Tracker App</li>
+        <li>365-Day Heatmaps &amp; Calendar</li>
+        <li>Perfect Day Streak Engine</li>
+        <li>Insights &amp; Daily Journal</li>
+        <li>Light &amp; Dark Themes</li>
+        <li>Full User Manual</li>
+      </ul>
+
+      <p class="steps-title">3 quick steps to get started</p>
+      <ol class="steps">
+        <li class="step">
+          <span class="step-num">1</span>
+          <h2>Extract &amp; open</h2>
+          <p>Unzip the download to a safe folder, then open <strong>index.html</strong> in any modern browser.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">2</span>
+          <h2>Set up your habits</h2>
+          <p>Add your own routines or click <strong>Load starter habits</strong> for 5 balanced habits ready to go.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">3</span>
+          <h2>Back up regularly</h2>
+          <p>Open <strong>Settings → Data backup</strong> to export a JSON copy of your progress anytime.</p>
+        </li>
+      </ol>
+
+      <p class="note">
+        <strong>Private &amp; yours locally:</strong> All habits, logs, and journal entries stay in your own browser's local storage.
+        No accounts, no cloud tracking, and no third-party libraries. Keep the extracted folder intact so every icon and feature loads smoothly.
+      </p>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="index.html">Open DAYMARK 2027 →</a>
+        <a class="btn btn-secondary" href="USER-MANUAL.md">Read User Manual</a>
+        <a class="btn btn-secondary" href="README.md">Product Overview</a>
+      </div>
+
+      <div class="divider" role="presentation"></div>
+
+      <footer class="signoff">
+        <div>
+          Wishing you a steady, rewarding 2027,
+          <strong>DAYMARK 2027</strong>
+        </div>
+        <div class="meta">
+          Version 1.0.0 &middot; Standalone Digital Product<br>
+          No separate license file included &middot; Provided as-is
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var themeBtn = document.getElementById('themeBtn');
+      var printBtn = document.getElementById('printBtn');
+
+      function updateLabel() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        themeBtn.textContent = dark ? 'Light mode' : 'Dark mode';
+      }
+
+      themeBtn.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        updateLabel();
+      });
+
+      printBtn.addEventListener('click', function () {
+        window.print();
+      });
+
+      updateLabel();
+    })();
+  </script>
+</body>
+</html>

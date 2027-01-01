@@ -1,0 +1,119 @@
+/* DAYMARK 2027 — Themes */
+:root,
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f7f6f2;
+  --bg-elevated: #ffffff;
+  --bg-soft: #f1efe9;
+  --bg-glass: rgba(255, 255, 255, 0.82);
+  --surface: #ffffff;
+  --surface-2: #f8f7f4;
+  --surface-hover: #f3f2ec;
+  --border: #e6e3da;
+  --border-strong: #d6d2c6;
+  --text: #1d231f;
+  --text-2: #5b645d;
+  --text-3: #8b938b;
+  --accent: #1f7a5c;
+  --accent-hover: #18634a;
+  --accent-soft: #e4f2eb;
+  --accent-soft-2: #d0e8dc;
+  --accent-text: #145a43;
+  --gold: #b98832;
+  --gold-soft: #faf1de;
+  --danger: #b5483d;
+  --danger-soft: #f9e9e6;
+  --shadow-sm: 0 1px 2px rgba(24, 32, 26, 0.04), 0 2px 8px rgba(24, 32, 26, 0.03);
+  --shadow-md: 0 4px 20px rgba(24, 32, 26, 0.06), 0 1px 3px rgba(24, 32, 26, 0.03);
+  --shadow-lg: 0 24px 60px rgba(24, 32, 26, 0.14), 0 4px 14px rgba(24, 32, 26, 0.06);
+  --orb-a: rgba(31, 122, 92, 0.07);
+  --orb-b: rgba(185, 136, 50, 0.06);
+  --heat0: #eceae3;
+  --heat1: #cfe7db;
+  --heat2: #98d3b8;
+  --heat3: #51ab86;
+  --heat4: #1f7a5c;
+  --chart-grid: #e9e7df;
+  --scrim: rgba(20, 26, 22, 0.35);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #101512;
+  --bg-elevated: #171d19;
+  --bg-soft: #1c231e;
+  --bg-glass: rgba(23, 29, 25, 0.86);
+  --surface: #181f1a;
+  --surface-2: #1e2620;
+  --surface-hover: #252e27;
+  --border: #2a332c;
+  --border-strong: #39463c;
+  --text: #edf1ec;
+  --text-2: #a7b2a8;
+  --text-3: #758276;
+  --accent: #4cc79a;
+  --accent-hover: #64d5aa;
+  --accent-soft: rgba(76, 199, 154, 0.13);
+  --accent-soft-2: rgba(76, 199, 154, 0.22);
+  --accent-text: #7be0b9;
+  --gold: #e0b56a;
+  --gold-soft: rgba(224, 181, 106, 0.12);
+  --danger: #e5766a;
+  --danger-soft: rgba(229, 118, 106, 0.13);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 8px 26px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.5);
+  --orb-a: rgba(76, 199, 154, 0.08);
+  --orb-b: rgba(224, 181, 106, 0.05);
+  --heat0: #252d27;
+  --heat1: #1f4739;
+  --heat2: #246b52;
+  --heat3: #339b74;
+  --heat4: #4cc79a;
+  --chart-grid: #283129;
+  --scrim: rgba(0, 0, 0, 0.6);
+}
+
+/* Habit palette — semantic variables resolved per theme */
+:root,
+html[data-theme="light"] {
+  --c-emerald: #1f7a5c;
+  --c-emerald-bg: #e4f2eb;
+  --c-blue: #3574ad;
+  --c-blue-bg: #e5eff8;
+  --c-violet: #7559b0;
+  --c-violet-bg: #eee9f8;
+  --c-amber: #b98027;
+  --c-amber-bg: #faf0df;
+  --c-rose: #c0586a;
+  --c-rose-bg: #fae9ed;
+  --c-teal: #1d8788;
+  --c-teal-bg: #e2f3f3;
+  --c-indigo: #4a62ad;
+  --c-indigo-bg: #e8ecf9;
+  --c-orange: #c46933;
+  --c-orange-bg: #fbede3;
+  --c-slate: #5c6b70;
+  --c-slate-bg: #e9eef0;
+}
+
+html[data-theme="dark"] {
+  --c-emerald: #4cc79a;
+  --c-emerald-bg: rgba(76, 199, 154, 0.14);
+  --c-blue: #6aaae2;
+  --c-blue-bg: rgba(106, 170, 226, 0.14);
+  --c-violet: #a990e6;
+  --c-violet-bg: rgba(169, 144, 230, 0.14);
+  --c-amber: #e2b56a;
+  --c-amber-bg: rgba(226, 181, 106, 0.14);
+  --c-rose: #e88a9b;
+  --c-rose-bg: rgba(232, 138, 155, 0.14);
+  --c-teal: #5ccbcb;
+  --c-teal-bg: rgba(92, 203, 203, 0.14);
+  --c-indigo: #8ea4e6;
+  --c-indigo-bg: rgba(142, 164, 230, 0.14);
+  --c-orange: #e79a6a;
+  --c-orange-bg: rgba(231, 154, 106, 0.14);
+  --c-slate: #9db0b5;
+  --c-slate-bg: rgba(157, 176, 181, 0.14);
+}

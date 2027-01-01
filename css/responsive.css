@@ -1,0 +1,122 @@
+/* DAYMARK 2027 — Responsive */
+@media (max-width: 1180px) {
+  .calendar-layout { grid-template-columns: minmax(0, 1fr) 300px; }
+  .stats-grid-today, .stats-grid-insights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 960px) {
+  .sidebar {
+    display: flex; position: fixed; left: 0; top: 0;
+    transform: translateX(-100%); transition: transform .26s cubic-bezier(.2,.8,.2,1);
+    box-shadow: var(--shadow-lg); z-index: 60;
+  }
+  .sidebar.open { transform: translateX(0); }
+  .sidebar-scrim.visible { display: block; position: fixed; inset: 0; background: var(--scrim); z-index: 55; }
+  .mobile-only { display: inline-grid; }
+  .main-content { padding: 28px 26px 40px; }
+  .topbar { padding: 14px 24px; }
+  .app-footer { padding: 16px 24px 96px; }
+  .calendar-layout, .journal-layout { grid-template-columns: minmax(0, 1fr); }
+  .calendar-detail { min-height: auto; }
+  .detail-empty { min-height: 180px; }
+  .insights-charts-grid, .settings-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 680px) {
+  .main-content { padding: 22px 16px 36px; }
+  .topbar { padding: 12px 16px; gap: 10px; }
+  .topbar-title { font-size: .92rem; }
+  .topbar-date-pill { display: none; }
+  .topbar-actions { gap: 7px; }
+  .page-header { align-items: flex-start; flex-direction: column; margin-bottom: 22px; }
+  .page-header-actions { width: 100%; }
+  .page-title { font-size: 1.65rem; }
+  .page-subtitle { font-size: .86rem; }
+  .stats-grid-today, .stats-grid-insights { gap: 10px; margin-bottom: 18px; }
+  .stat-card { padding: 15px 16px; min-height: 120px; }
+  .stat-value { font-size: 1.75rem; }
+  .stat-card-top { flex-wrap: wrap; }
+  .hero-date-badge { width: 64px; height: 64px; border-radius: 15px; }
+  .hero-date-day { font-size: 1.5rem; }
+  .perfect-banner { padding: 15px 16px; gap: 12px; margin-bottom: 22px; }
+  .perfect-banner-icon { width: 40px; height: 40px; }
+  .perfect-banner-mark { font-size: 1.2rem; }
+  .section-head-actions { width: 100%; }
+  .section-head-actions .btn { flex: 1; }
+  .habit-card { padding: 14px; }
+  .habit-icon-box { width: 40px; height: 40px; font-size: 1.2rem; }
+  .habit-check { width: 40px; height: 40px; }
+  .habit-desc { font-size: .74rem; }
+  .habit-controls { gap: 6px; }
+  .metric-input { width: 60px; }
+  .metric-btn { width: 30px; height: 30px; }
+  .skip-btn { padding: 5px 7px; font-size: .68rem; }
+  .manage-card { flex-wrap: wrap; padding: 15px; gap: 12px; }
+  .manage-actions { width: 100%; justify-content: flex-start; padding-top: 4px; }
+  .calendar-main, .calendar-detail, .heatmap-card, .chart-card, .journal-compose, .journal-history, .settings-card { padding: 16px; }
+  .cal-cell { min-height: 44px; padding: 5px; border-radius: 8px; }
+  .cal-num { font-size: .74rem; }
+  .cal-pct { font-size: .6rem; }
+  .calendar-grid { gap: 4px; }
+  .calendar-weekdays { gap: 4px; }
+  .month-nav-label { min-width: 118px; font-size: .84rem; }
+  .compare-row { grid-template-columns: 28px minmax(70px, 120px) 1fr 42px; gap: 8px; }
+  .modal-backdrop { padding: 10px; align-items: flex-end; }
+  .modal { max-height: 94vh; border-radius: 20px 20px 0 0; }
+  .modal-head, .modal-body { padding-left: 18px; padding-right: 18px; }
+  .form-grid-two { grid-template-columns: 1fr; gap: 13px; }
+  .filter-select, .date-input, .field-input, .metric-input, .hc-metric-value, .detail-val-input { font-size: 16px; }
+  .field-emoji { font-size: 1.3rem; }
+  .detail-habit-row { flex-wrap: wrap; row-gap: 6px; }
+  .detail-edit-controls { margin-left: auto; }
+  .detail-val-input { width: 58px; }
+  .toast-stack { right: 12px; left: 12px; bottom: 86px; }
+  .toast { justify-content: center; }
+
+  .bottom-nav {
+    display: grid; grid-template-columns: repeat(6, 1fr);
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    background: var(--bg-glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+  .bottom-nav-item {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    padding: 6px 2px; border: 0; border-radius: 10px;
+    background: transparent; color: var(--text-3); font-size: .6rem; font-weight: 600;
+    transition: color .16s ease, background .16s ease;
+  }
+  .bottom-nav-item.active { color: var(--accent); background: var(--accent-soft); }
+  .app-footer { padding-bottom: 92px; }
+}
+
+@media (max-width: 400px) {
+  .bottom-nav-item span { font-size: .55rem; }
+  .bottom-nav-item svg { width: 19px; height: 19px; }
+  .habit-title { font-size: .88rem; }
+  .skip-btn { display: none; }
+}
+
+
+@media (max-width: 760px) {
+  .habit-card .habit-top { gap: 12px; }
+  .habit-card .check-circle { width: 44px; height: 44px; }
+  .habit-card .heatmap-scroll { margin: 0 -4px; padding-left: 4px; padding-right: 4px; }
+  .habit-subbar-right { width: 100%; }
+  .habit-subbar-right .filter-select-wrap { flex: 1; }
+  .habit-subbar-right .filter-select { width: 100%; }
+  .habit-subbar-right .btn { flex: 1; }
+  .section-head-actions { width: 100%; justify-content: space-between; flex-wrap: wrap; }
+}
+@media (max-width: 420px) {
+  .habit-card { padding: 13px; }
+  .habit-card .day-labels { display: none; }
+  .habit-card .heatmap-months { margin-left: 0; }
+  .habit-card .check-circle { width: 40px; height: 40px; }
+  .habit-card .habit-title { font-size: 14px; }
+  .habit-card .badges { gap: 5px; }
+  .habit-card .badge { font-size: 10.5px; padding: 2px 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
