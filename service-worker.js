@@ -1,5 +1,5 @@
 /* DAYMARK 2027 — Offline service worker (no external requests) */
-const CACHE_NAME = 'daymark2027-v1-0-0';
+const CACHE_NAME = 'daymark2027-v1-0-1';
 const APP_ASSETS = [
   './',
   './index.html',

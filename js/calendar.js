@@ -23,11 +23,7 @@
 
   function levelFor(day) {
     if (day.isFuture || day.isRest) return 0;
-    if (day.percent >= 100) return 4;
-    if (day.percent >= 70) return 3;
-    if (day.percent >= 35) return 2;
-    if (day.percent > 0) return 1;
-    return 0;
+    return DM.habits.intensityLevel(day.percent);
   }
 
   function renderMonth(dayMap) {

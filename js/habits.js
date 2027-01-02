@@ -53,6 +53,24 @@
 
   function isSkipped(entry) { return !!(entry && entry.skipped); }
 
+  function completionRatio(habit, entry) {
+    if (!entry || entry.skipped) return 0;
+    const value = Number(entry.value) || 0;
+    if (value <= 0) return 0;
+    if (habit.type === 'boolean') return value >= 1 ? 1 : 0;
+    const target = Number(habit.target || 1);
+    if (value + 1e-9 >= target) return 1;
+    return util.clamp(value / target, 0, 1);
+  }
+
+  function intensityLevel(percent) {
+    if (percent >= 100) return 4;
+    if (percent >= 70) return 3;
+    if (percent >= 35) return 2;
+    if (percent > 0) return 1;
+    return 0;
+  }
+
   // Evaluate a single calendar date against all habits.
   // todayISO parameter makes engine deterministic and testable.
   function evaluateDay(habits, logs, iso, todayISO) {
@@ -129,6 +147,7 @@
 
   DM.habits = {
     MON_FIRST, isPausedOn, weeklyTargetWeekdays, isScheduledOn,
-    getEntry, isCompleted, isSkipped, evaluateDay, weeklyProgress, scheduleLabel
+    getEntry, isCompleted, isSkipped, completionRatio, intensityLevel,
+    evaluateDay, weeklyProgress, scheduleLabel
   };
 })(window);

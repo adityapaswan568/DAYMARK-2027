@@ -402,6 +402,7 @@
 
     let cells = '';
     let doneCount = 0;
+    let partialCount = 0;
     for (let w = 0; w < weeks; w++) {
       for (let dow = 0; dow < 7; dow++) {
         const iso = util.addDays(gridStart, w * 7 + dow);
@@ -414,7 +415,10 @@
         const entry = habitLogic.getEntry(state.logs, iso, habit.id);
         const isFuture = iso > today;
         const done = !isFuture && scheduled && habitLogic.isCompleted(habit, entry);
+        const ratio = (!isFuture && scheduled && !done) ? habitLogic.completionRatio(habit, entry) : (done ? 1 : 0);
+        const level = done ? 4 : (ratio > 0 ? Math.min(3, habitLogic.intensityLevel(ratio * 100)) : 0);
         if (done) doneCount++;
+        else if (ratio > 0) partialCount++;
         const canToggle = canEditHabitOn(habit, iso);
 
         let status;
@@ -424,10 +428,16 @@
         else if (pausedOn) status = 'Paused';
         else if (!scheduled) status = 'Rest day';
         else if (entry && entry.skipped) status = 'Skipped';
+        else if (ratio > 0) {
+          const pct = util.clamp(Math.round(ratio * 100), 1, 99);
+          const unit = habit.unit ? ' ' + habit.unit : '';
+          status = 'Partial \u00b7 ' + entry.value + ' / ' + habit.target + unit + ' (' + pct + '%)';
+        }
         else status = 'Not completed';
         const tip = util.formatMediumDate(iso) + ' \u00b7 ' + status;
 
         const cls = ['cell'];
+        if (level > 0) cls.push('l' + level);
         if (done) cls.push('done');
         if (iso === today) cls.push('today');
         if (isFuture) cls.push('future');
@@ -436,6 +446,8 @@
           (canToggle ? '' : ' aria-disabled="true" tabindex="-1"') + '></button>';
       }
     }
+
+    const countText = doneCount + ' / ' + span + ' days completed' + (partialCount > 0 ? ' \u00b7 ' + partialCount + ' partial' : '');
 
     return '<div class="heatmap' + (state.todayHeatmapFull ? ' full' : '') + '">' +
       '<div class="heatmap-scroll">' +
@@ -448,7 +460,7 @@
         '</div>' +
       '</div>' +
       '<div class="heatmap-foot">' +
-        '<span class="heatmap-count">' + doneCount + ' / ' + span + ' days completed</span>' +
+        '<span class="heatmap-count">' + countText + '</span>' +
         '<span class="legend">Less <span class="legend-swatches">' +
           '<i class="legend-swatch"></i><i class="legend-swatch s1"></i><i class="legend-swatch s2"></i><i class="legend-swatch s3"></i><i class="legend-swatch s4"></i>' +
         '</span> More</span>' +
